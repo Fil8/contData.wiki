@@ -2,36 +2,50 @@
 contData
  |  
  └── Core
+ |      |
+ |      | ... labels: Tot, Beam, Out
+ |      | ... aut: Orig, OrigNo1030, ALall, Syn, SynNo1030
+ |      | ... synMod: CI, CIOFF
+ |      |
  |      └── inIms
  |      |      |  Input `.fits` files 
  |      |      └── CONVL 
- |      |              | regridded input files
+ |      |              | regridded input files (for aut=Syn,SynNo1030)
  |      |              | CONVL_tel_freq.fits (input for analysis)
  |      └── tabIn
  |      |      | CoreFileNames+aut+.tbl
  |      |      | maps_filenames.def
  |      |
  |      └── tabOut
+ |      |      | Flux density output tables
  |      |      | coreTotFlux+aut+.tbl
  |      |      | coreBeamFluxes+aut+.tbl
  |      |      | CoreOutFluxes+aut+.tbl
  |      |      | synageFlCoreBeam+aut+.tbl
  |      |      | synageFlCoreOut+aut+.tbl
  |      |
+ |      └── synIn
+ |      |      | SYNAGE input flux density tables 
+ |      |      | synageFlux+label+aut+.tbl
+ |      |      | synageFlux+label+aut+.tbl
+ |      |
  |      └── synOut
  |      |      | SYNAGE output tables 
- |      |      | CoreBeam+aut+CI/CIOFF.tbl
- |      |      | CoreOut+aut+CI/CIOFF.tbl
+ |      |      | core+label+aut+synMod.tbl
  |      |
  |      └── synScripts
  |      |      | SYNAGE scripts for analysis
+ |      |      | synCore+label+aut+.script
  |      |
  |      └── coreFigs
- |      |      | SEDs
- |      |      | contFigs
+ |      |      | coreJets+aut.png
+ |      |      | coreJetsMod+aut.png
+ |      |      | coreMod+aut.png
+ |      |      | jetsMod+aut.png
+ |      |      | coreIms.png
  |      |     
  |      └── tmpS
- |             | filename_mask.fits
+ |             | fileID+_mask.fits
  |
  └── Lobes
  |      └── inIms
