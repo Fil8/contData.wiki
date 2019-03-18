@@ -1,6 +1,6 @@
 ## Core
 
-Measure fluxes: _general reccomendations_
+**Measure fluxes: _general reccomendations**_
 - All images should be corrected by the primary beam of the telescope of their original observation, except for:
 	- _Primary beam correction_
 		- `pbcorrM.py inIm.fits telescope`
@@ -10,7 +10,7 @@ Measure fluxes: _general reccomendations_
 - The flux density of an extended image corresponds to the sum of the flux in **JY/beam** of each pixel in the source **_divided_** by the **beamArea/pixArea**
 - The flux density of a point source is equal to the peak flux within the source.
 
-Regridding and convolution: _general reccomendations_
+**Regridding and convolution: _general reccomendations_**
 - In an extended source, the spectral shape of the radio emission must be conserved per pixel.
 - Maps must be converted from **JY/beam** to **Jy** and regridded/convolved and then converted to **Jy/Beam** again.
 - Procedure done with `synage++`: `convl.script` 
@@ -18,7 +18,7 @@ Regridding and convolution: _general reccomendations_
 	- `makeMask.py -cutCtr -px 100 -py 100 -f <name-of-file>`
 	- `makeMask.py -cv32 -f <name-of-file>`
 
-Measure fluxes: _practicalities_
+**Measure fluxes: _practicalities_**
 - Script: `core-fluxes.ipynb`
 - Fluxes of 3 components
 	- Total within `ds9` region; `label=Tot`
@@ -41,7 +41,7 @@ Measure fluxes: _practicalities_
 	- Out : `coreFlux+label+Syn.tbl`
 	- OutSyn: `synageFlux+label+Syn.tbl` 
 
-Global SED analysis: _reminder_
+**Global SED analysis: _reminder_**
 -`synage++` instructions & scripts
 	- scripts: `synCore+label+aut.script`
 	- In: from `synIn` run for each combination of _label_ (`Beam`,`Out`) and _aut_(`Orig`,`ALall`,`Syn`)
@@ -56,15 +56,15 @@ Global SED analysis: _reminder_
 	- Comments on `aut= ALall`: the ALMA data shows the correct fluxes -> **synage analyis is performed including this dataset**
 	- Comments on `aut=Syn`: the SED corresponds to the one measured on the original datasets
 
-SED maps: _procedure_
+**SED maps: _procedure_**
 - all images are regridded to the reference frame of the 1030MHz image (cut in the innermost 100 pixels).
-- all images are convolved to the common resolution of $\Theta_x = 18.5'' ,\,\, \Theta_y = 9''$
+- all images are convolved to the common resolution of $\Theta_x = 18.5'' , \Theta_y = 9''$
 - IN : `synMaps.script` + `synageMapsFileNames.def` + `CONVL/MASK.fits` (mask built on 1030MHz convolved image, cutoff = 0.0025, `makeMask.py -m -f <name-of-file> -c 0.0025`)
 - **Option 1**: free injecion index + free break frequency
 	- OUT-1
 - **Option 2**: injection index fixed to the one of the lobes 
 	- OUT-2
 
-Continuum plots
+**Continuum plots**
 - Script: `core-cont-plots.ipynb`
 - 4 panels with the analysed observations (1.4, 4.6, 15 and 108 GHz)
